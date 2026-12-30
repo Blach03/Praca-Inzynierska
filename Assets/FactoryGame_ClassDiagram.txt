@@ -1,0 +1,1157 @@
+FACTORY GAME - TEXTUAL CLASS DIAGRAM
+=====================================
+
+Source scope
+------------
+Generated from the C# scripts in Assets/Scripts. The diagram includes the
+runtime classes, interfaces, ScriptableObjects, DTO/save classes, structs,
+enums, nested types and the most important associations visible in code.
+The file name RecipeSelectorUI.cs contains the class RecipeSelectionUI.
+
+Legend
+------
+  <|--   inheritance / implementation
+  *--    strong composition / owned part
+  o--    aggregation
+  -->    directed reference, use or call dependency
+  ..>    loose dependency / event / Unity callback dependency
+  enum   enumeration
+  struct value type
+  DTO    serializable data-transfer object
+
+PLANTUML-LIKE TEXT DIAGRAM
+==========================
+
+@startuml FactoryGame
+skinparam classAttributeIconSize 0
+hide empty members
+
+package Unity {
+  class MonoBehaviour
+  class ScriptableObject
+}
+
+package Contracts {
+  interface IBuildingRecipe
+  interface IProductionBuilding
+  interface IMachineWorkStateProvider
+  interface IPointerEnterHandler
+  interface IPointerExitHandler
+}
+
+package Core.Persistence {
+  class SavableEntity
+  class EntityData <<DTO>>
+  class GameSaveData <<DTO>>
+  class PlayerInventoryData <<DTO>>
+  class HandCraftingQueueSaveData <<DTO>>
+  class HandCraftingQueueEntrySaveData <<DTO>>
+  class ChunkSaveData <<DTO>>
+  class StorageContainerComponentData <<DTO>>
+}
+
+package Core.Grid {
+  abstract class GridObject
+  class GridManager
+  class PlacementManager
+  class ResourceCost <<struct>>
+  class GridObjectType <<enum>>
+  class ChunkCoords <<struct>>
+}
+
+package Logistics {
+  class Item
+  class ConveyorBelt
+  class OverheadConveyor
+  class TransportTickManager
+  class ConveyorBeltAnimation
+  class ConveyorBeltAnimationManager
+}
+
+package Production {
+  class MinerBuilding
+  class MinerExtender
+  class ResourceDeposit
+  class FurnaceBuilding
+  class AssemblerBuilding
+  class RefineryBuilding
+  class RocketSiloBuilding
+  class PumpjackBuilding
+  class SteamTurbineBuilding
+  class PipeBuilding
+  class PipeNetwork
+  class StorageContainer
+}
+
+package Data {
+  class ResourceData
+  class SmeltingRecipeData
+  class AssemblyRecipeData
+  class RefineryRecipeData
+  class TechnologyNode
+  class TechnologyTreeData
+  class TechResourceCost <<struct>>
+  class StartingItem <<struct>>
+}
+
+package Systems {
+  class PlayerInventory
+  class HandCraftingManager
+  class SaveManager
+  class WorldGenerator
+  class ResourceGenerator
+  class PowerManager
+  class TechTreeManager
+  class UnlockManager
+  class AudioManager
+  class MachineAudioController
+  class CameraController
+  class TutorialManager
+  class TutorialStep
+  class TutorialItemTracker
+}
+
+package UI {
+  class UIManager
+  class MainMenuManager
+  class PauseMenuUI
+  class AudioSettingsUI
+  class ButtonAudioOverride
+  class InventoryUI
+  class CraftingDetailsPanel
+  class RecipeSelectionUI
+  class RecipeTooltipUI
+  class RecipeButtonHover
+  class FurnaceStatusUI
+  class ProductionStatusUI
+  class PipeNetworkUI
+  class PowerUI
+  class TechNodeUI
+  class TechDetailsUI
+  class TutorialPanel
+  class TutorialUIHighlight
+  class WinScreenUI
+}
+
+' Unity inheritance
+MonoBehaviour <|-- SavableEntity
+MonoBehaviour <|-- GridManager
+MonoBehaviour <|-- PlacementManager
+MonoBehaviour <|-- TransportTickManager
+MonoBehaviour <|-- ConveyorBeltAnimation
+MonoBehaviour <|-- ConveyorBeltAnimationManager
+MonoBehaviour <|-- PlayerInventory
+MonoBehaviour <|-- HandCraftingManager
+MonoBehaviour <|-- SaveManager
+MonoBehaviour <|-- WorldGenerator
+MonoBehaviour <|-- ResourceGenerator
+MonoBehaviour <|-- PowerManager
+MonoBehaviour <|-- TechTreeManager
+MonoBehaviour <|-- UnlockManager
+MonoBehaviour <|-- AudioManager
+MonoBehaviour <|-- MachineAudioController
+MonoBehaviour <|-- CameraController
+MonoBehaviour <|-- TutorialManager
+MonoBehaviour <|-- UIManager
+MonoBehaviour <|-- MainMenuManager
+MonoBehaviour <|-- PauseMenuUI
+MonoBehaviour <|-- AudioSettingsUI
+MonoBehaviour <|-- ButtonAudioOverride
+MonoBehaviour <|-- InventoryUI
+MonoBehaviour <|-- CraftingDetailsPanel
+MonoBehaviour <|-- RecipeSelectionUI
+MonoBehaviour <|-- RecipeTooltipUI
+MonoBehaviour <|-- RecipeButtonHover
+MonoBehaviour <|-- FurnaceStatusUI
+MonoBehaviour <|-- ProductionStatusUI
+MonoBehaviour <|-- PipeNetworkUI
+MonoBehaviour <|-- PowerUI
+MonoBehaviour <|-- TechNodeUI
+MonoBehaviour <|-- TechDetailsUI
+MonoBehaviour <|-- TutorialPanel
+MonoBehaviour <|-- TutorialUIHighlight
+MonoBehaviour <|-- WinScreenUI
+ScriptableObject <|-- ResourceData
+ScriptableObject <|-- SmeltingRecipeData
+ScriptableObject <|-- AssemblyRecipeData
+ScriptableObject <|-- RefineryRecipeData
+
+' Domain inheritance
+SavableEntity <|-- GridObject
+SavableEntity <|-- Item
+GridObject <|-- ConveyorBelt
+GridObject <|-- OverheadConveyor
+GridObject <|-- MinerBuilding
+GridObject <|-- MinerExtender
+GridObject <|-- ResourceDeposit
+GridObject <|-- FurnaceBuilding
+GridObject <|-- AssemblerBuilding
+GridObject <|-- RefineryBuilding
+GridObject <|-- RocketSiloBuilding
+GridObject <|-- PumpjackBuilding
+GridObject <|-- SteamTurbineBuilding
+GridObject <|-- PipeBuilding
+GridObject <|-- StorageContainer
+
+' Contracts
+SmeltingRecipeData ..|> IBuildingRecipe
+AssemblyRecipeData ..|> IBuildingRecipe
+RefineryRecipeData ..|> IBuildingRecipe
+AssemblerBuilding ..|> IProductionBuilding
+AssemblerBuilding ..|> IMachineWorkStateProvider
+RefineryBuilding ..|> IProductionBuilding
+RefineryBuilding ..|> IMachineWorkStateProvider
+RocketSiloBuilding ..|> IProductionBuilding
+RocketSiloBuilding ..|> IMachineWorkStateProvider
+FurnaceBuilding ..|> IMachineWorkStateProvider
+SteamTurbineBuilding ..|> IMachineWorkStateProvider
+RecipeButtonHover ..|> IPointerEnterHandler
+RecipeButtonHover ..|> IPointerExitHandler
+
+' Recipes and resources
+IBuildingRecipe --> ResourceData : input/output resources
+SmeltingRecipeData --> ResourceData
+AssemblyRecipeData --> ResourceData
+RefineryRecipeData --> ResourceData
+ResourceData --> Item : itemPrefab
+IBuildingRecipe <.. HandCraftingManager : queue accepts recipes
+IBuildingRecipe <.. UIManager : recipe lists
+IBuildingRecipe <.. RecipeSelectionUI
+RecipeButtonHover --> IBuildingRecipe
+RecipeButtonHover --> RecipeTooltipUI
+
+' Grid, items and transport
+GridManager o-- GridObject : registered objects
+GridManager o-- Item : occupied items
+GridManager o-- ResourceDeposit : deposits
+GridObject --> GridManager
+GridObject --> PlacementManager.ResourceCost
+Item --> ResourceData
+Item --> GridManager
+Item --> ConveyorBelt
+Item --> OverheadConveyor
+TransportTickManager o-- ConveyorBelt
+TransportTickManager o-- OverheadConveyor
+TransportTickManager o-- Item
+ConveyorBelt --> Item : heldItem
+OverheadConveyor --> Item : layer item
+ConveyorBelt --> TransportTickManager
+OverheadConveyor --> TransportTickManager
+ConveyorBeltAnimation --> ConveyorBelt
+ConveyorBeltAnimationManager --> ConveyorBeltAnimation
+
+' Production
+MinerBuilding --> ResourceDeposit : mines
+MinerBuilding --> Item : creates output
+MinerBuilding --> MinerExtender : boosted by
+MinerExtender --> MinerBuilding
+ResourceDeposit --> ResourceData
+FurnaceBuilding --> SmeltingRecipeData
+FurnaceBuilding --> ResourceData
+FurnaceBuilding --> Item
+AssemblerBuilding --> AssemblyRecipeData
+AssemblerBuilding --> ResourceData
+AssemblerBuilding --> Item
+RefineryBuilding --> RefineryRecipeData
+RefineryBuilding --> ResourceData
+RefineryBuilding --> Item
+RocketSiloBuilding *-- RocketSiloBuilding.SiloInput
+RocketSiloBuilding --> ResourceData
+RocketSiloBuilding --> Item
+StorageContainer --> Item
+StorageContainer --> StorageContainerComponentData
+
+' Fluids, pipes and energy
+PipeBuilding *-- PipeNetwork : CurrentNetwork
+PipeNetwork o-- PipeBuilding
+PipeNetwork o-- PumpjackBuilding
+PipeNetwork o-- SteamTurbineBuilding
+PipeNetwork o-- RefineryBuilding
+PumpjackBuilding --> PipeNetwork
+PumpjackBuilding --> ResourceData
+SteamTurbineBuilding --> PipeNetwork
+SteamTurbineBuilding --> ResourceData
+RefineryBuilding --> PipeNetwork
+PowerManager --> SteamTurbineBuilding : production
+PowerManager <.. AssemblerBuilding : consumption
+PowerManager <.. RefineryBuilding : consumption
+PowerManager <.. RocketSiloBuilding : consumption
+MachineAudioController --> IMachineWorkStateProvider
+FurnaceBuilding ..> MachineAudioController
+AssemblerBuilding ..> MachineAudioController
+RefineryBuilding ..> MachineAudioController
+SteamTurbineBuilding ..> MachineAudioController
+
+' Placement and player systems
+PlacementManager --> GridObject
+PlacementManager --> ResourceData
+PlacementManager --> SmeltingRecipeData
+PlacementManager --> AssemblyRecipeData
+PlacementManager --> RefineryRecipeData
+PlayerInventory o-- StartingItem
+PlayerInventory --> ResourceData
+HandCraftingManager --> PlayerInventory
+HandCraftingManager --> IBuildingRecipe
+SaveManager --> GameSaveData
+SaveManager --> SavableEntity
+SaveManager --> PlayerInventory
+SaveManager --> TechTreeManager
+SaveManager --> HandCraftingManager
+SaveManager --> WorldGenerator
+SaveManager --> CameraController
+SaveManager --> UnlockManager
+WorldGenerator --> ChunkCoords
+WorldGenerator --> ResourceDeposit
+WorldGenerator --> GridManager
+ResourceGenerator --> ResourceDeposit
+CameraController --> WorldGenerator
+
+' Technologies
+TechTreeManager o-- TechnologyNode
+TechnologyTreeData o-- TechnologyNode
+TechnologyNode o-- TechResourceCost
+TechTreeManager --> TechNodeUI
+TechTreeManager --> TechnologyNode
+UnlockManager --> TechTreeManager
+ConveyorBelt --> TechTreeManager
+FurnaceBuilding --> TechTreeManager
+AssemblerBuilding --> TechTreeManager
+RefineryBuilding --> TechTreeManager
+RecipeSelectionUI --> TechTreeManager
+
+' UI
+UIManager --> RecipeSelectionUI
+UIManager --> FurnaceStatusUI
+UIManager --> ProductionStatusUI
+UIManager --> InventoryUI
+UIManager --> StorageContainer
+UIManager --> TechTreeManager
+UIManager --> IProductionBuilding
+RecipeSelectionUI --> GridObject
+RecipeSelectionUI --> IBuildingRecipe
+RecipeSelectionUI --> FurnaceBuilding
+RecipeSelectionUI --> AssemblerBuilding
+RecipeSelectionUI --> RefineryBuilding
+FurnaceStatusUI --> FurnaceBuilding
+ProductionStatusUI --> IProductionBuilding
+PipeNetworkUI --> PipeNetwork
+CraftingDetailsPanel --> ResourceData
+CraftingDetailsPanel --> HandCraftingManager
+InventoryUI --> PlayerInventory
+PowerUI --> PowerManager
+TechNodeUI --> TechnologyNode
+TechDetailsUI --> TechnologyNode
+TechDetailsUI --> TechTreeManager
+AudioSettingsUI --> AudioManager
+AudioSettingsUI --> AudioSettingsUI
+ButtonAudioOverride --> AudioManager
+MainMenuManager --> SaveManager
+PauseMenuUI --> SaveManager
+WinScreenUI ..> RocketSiloBuilding : launch result
+TutorialManager --> TutorialStep
+TutorialManager --> TutorialItemTracker
+TutorialManager --> PlacementManager
+TutorialManager --> TechTreeManager
+TutorialManager --> PowerManager
+TutorialPanel --> TutorialManager
+TutorialUIHighlight ..> TutorialManager
+
+' Save data relations
+GameSaveData *-- PlayerInventoryData
+GameSaveData *-- EntityData
+GameSaveData *-- HandCraftingQueueSaveData
+GameSaveData *-- ChunkSaveData
+HandCraftingQueueSaveData *-- HandCraftingQueueEntrySaveData
+EntityData --> SavableEntity
+PlayerInventoryData --> ResourceData : resource names/counts
+@enduml
+
+
+TYPE CATALOGUE
+==============
+
+1. Contracts
+-----------
+
+interface IBuildingRecipe {
+  +recipeName : string
+  +techRequirementId : string
+  +primaryInput : ResourceData
+  +secondaryInput : ResourceData
+  +outputItem : ResourceData
+  +primaryInputAmount : int
+  +secondaryInputAmount : int
+  +outputAmount : int
+  +powerRequirement : float
+}
+
+interface IProductionBuilding {
+  +GetCurrentRecipe() : IBuildingRecipe
+  +GetInputCount(slotIndex : int) : int
+  +GetCurrentOutputAmount() : int
+  +GetProgressTimer() : float
+  +inputCapacity : int
+  +outputCapacity : int
+}
+
+interface IMachineWorkStateProvider {
+  +IsMachineWorking : bool
+}
+
+2. Persistence and base classes
+--------------------------------
+
+class SavableEntity : MonoBehaviour {
+  -uniqueID : string
+  -prefabNameForSave : string
+  +Awake() : void
+  +Save() : EntityData
+  +SaveComponentData() : string
+  +LoadComponentData(json : string) : void
+  +GetSerializedData() : string
+  +Load(data : EntityData) : void
+}
+
+abstract class GridObject : SavableEntity {
+  +objectType : GridObjectType
+  +isBlockingPlacement : bool
+  +occupiedPosition : Vector2Int
+  +size : Vector2Int
+  +constructionCost : List<ResourceCost>
+  +Awake() : void
+  +Initialize(gridPosition : Vector2Int) : void
+  +GetGridPosition() : Vector2Int
+  +OnDestroy() : void
+}
+
+class EntityData <<DTO>> {
+  +uniqueID : string
+  +prefabName : string
+  +worldPosition : float[]
+  +worldRotation : float[]
+  +gridPosition : int[]
+  +layer : int
+  +jsonComponentData : string
+}
+
+class GameSaveData <<DTO>> {
+  +playerInventory : PlayerInventoryData
+  +entities : List<EntityData>
+  +researchedTechnologyIds : List<string>
+  +handCraftingQueue : HandCraftingQueueSaveData
+  +seedX : float
+  +seedY : float
+  +totalPlayTimeSeconds : float
+  +chunks : List<ChunkSaveData>
+}
+
+class PlayerInventoryData <<DTO>> {
+  +items : data used to restore resource amounts
+}
+
+class HandCraftingQueueSaveData <<DTO>> {
+  +entries : List<HandCraftingQueueEntrySaveData>
+  +currentRecipeRemainingTimeSeconds : float
+}
+
+class HandCraftingQueueEntrySaveData <<DTO>> {
+  +recipeType : string
+  +recipeName : string
+  +recipeAssetName : string
+  +outputResourceName : string
+}
+
+class ChunkSaveData <<DTO>> {
+  +x : int
+  +y : int
+}
+
+class StorageContainerComponentData <<DTO>> {
+  +hasItemLimit : bool
+  +itemLimit : int
+  +trackedResourceName : string
+}
+
+3. Grid, placement and transport
+---------------------------------
+
+class GridManager : MonoBehaviour {
+  +Instance : GridManager
+  +tileSize : float
+  +itemsContainer : Transform
+  -gridObjects : Dictionary<Vector2Int, GridObject>
+  -resourceDeposits : Dictionary<Vector2Int, ResourceDeposit>
+  -items : Dictionary<Vector2Int, Item>
+  +GridToWorld(position : Vector2Int) : Vector3
+  +WorldToGrid(position : Vector3) : Vector2Int
+  +GetResourceDeposit(position : Vector2Int) : ResourceDeposit
+  +GetGridObjects(position : Vector2Int) : List<GridObject>
+  +GetGridObject(position : Vector2Int) : GridObject
+  +AddGridObject(object : GridObject, position : Vector2Int) : void
+  +RemoveGridObject(object : GridObject, position : Vector2Int) : void
+  +NotifyNeighborsOfChange(position : Vector2Int) : void
+  +TryGetConveyorAt(...) : bool
+  +TryGetOverheadConveyorAt(...) : bool
+  +TryGetLowerLayerObjectAt(...) : bool
+}
+
+class PlacementManager : MonoBehaviour {
+  +SelectBuilding(prefab : GameObject) : void
+  +CancelPlacement() : void
+  +ResetTutorialShortcutMilestones() : void
+  +HasTutorialMultiObjectCopyPasteDone() : bool
+  +HasTutorialPipetteBeenUsed() : bool
+  +HasTutorialAreaDeleteBeenUsed() : bool
+  -selectedPrefab : GameObject
+  -previewObject : GameObject
+  -selectedGridObjectComponent : GridObject
+  -areaClipboard : collection of AreaClipboardEntry
+  -undoStack : collection of UndoAction
+}
+
+class ResourceCost <<struct>> {
+  +resource : ResourceData
+  +amount : int
+}
+
+class ChunkCoords <<struct>> {
+  +x : int
+  +y : int
+}
+
+enum GridObjectType {
+  Empty
+  ResourceDeposit
+  Building
+  ConveyorBelt
+  OverheadConveyor
+  Pipe
+}
+
+class Item : SavableEntity {
+  +itemData : ResourceData
+  +defaultMoveSpeed : float
+  +isBeingMoved : bool
+  +isOnOverheadLayer : bool
+  +Initialize(data : ResourceData) : void
+  +SetLayerAndSortingOrderForConveyor() : void
+  +SetLayerAndSortingOrderForOverhead() : void
+  +IsOnOverheadLayer() : bool
+  +DropToConveyorAfterCurrentMove() : void
+  +ReconcileGridOccupationFromWorldPosition() : void
+  +SetTargetPosition(position : Vector3, speed : float) : void
+  +SetMoveSpeed(speed : float) : void
+  +TickTransport(deltaTime : float) : bool
+  +OnDestroy() : void
+}
+
+class ConveyorBelt : GridObject {
+  +baseBeltSpeed : float
+  +travelDirection : Direction
+  +heldItem : Item
+  +CurrentBeltSpeed : float
+  +TickTransport(deltaTime : float) : void
+  +NotifyItemArrived(item : Item) : void
+  +ProcessTransportStep(out nextGridIndex : int) : bool
+  +RotateBelt(direction : Direction) : void
+}
+
+class OverheadConveyor : GridObject {
+  +baseBeltSpeed : float
+  +travelDirection : ConveyorBelt.Direction
+  +itemOnOverheadLayer : Item
+  +itemToPickup : Item
+  +segmentRole : SegmentRole
+  +OnNeighborChange() : void
+  +OnNeighborChange(position : Vector2Int) : void
+  +RotateBelt(direction : ConveyorBelt.Direction) : void
+  +TickTransport(deltaTime : float) : void
+  +NotifyLowerLayerItemAvailable() : void
+  +NotifyOverheadLayerItemAvailable() : void
+}
+
+enum ConveyorBelt.Direction { Right, Down, Left, Up }
+enum OverheadConveyor.SegmentRole { Single, Start, Middle, End }
+
+class TransportTickManager : MonoBehaviour {
+  +RegisterConveyor(belt : ConveyorBelt) : void
+  +UnregisterConveyor(belt : ConveyorBelt) : void
+  +RequestConveyorTick(belt : ConveyorBelt) : void
+  +RegisterOverheadConveyor(belt : OverheadConveyor) : void
+  +UnregisterOverheadConveyor(belt : OverheadConveyor) : void
+  +RegisterMovingItem(item : Item) : void
+  +UnregisterMovingItem(item : Item) : void
+}
+
+class ConveyorBeltAnimation : MonoBehaviour {
+  +animation / renderer state for one belt : Unity component state
+}
+
+class ConveyorBeltAnimationManager : MonoBehaviour {
+  +manages ConveyorBeltAnimation instances and belt visuals
+}
+
+enum TransportQualityTier { Smooth, Balanced, Performance, Emergency }
+
+4. Buildings and production
+----------------------------
+
+class MinerBuilding : GridObject {
+  +outputDirection : Direction
+  +outputBuffer : Queue<Item>
+  +depositToMine : ResourceDeposit
+  +RotateMiner(direction : Direction) : void
+  +RecalculateBoost() : void
+  +production speed and output settings
+}
+
+class MinerExtender : GridObject {
+  +outputDirection : MinerBuilding.Direction
+  +SetupRotation(direction : MinerBuilding.Direction) : void
+  +RotateBuilding(direction : MinerBuilding.Direction) : void
+  +UpdateVisualRotation() : void
+  +GetTargetGridPosition() : Vector2Int
+}
+
+enum MinerBuilding.Direction { Right, Down, Left, Up }
+
+class ResourceDeposit : GridObject {
+  +resourceData : ResourceData
+  +Initialize(position : Vector2Int) : void
+  +GetMinedItemPrefab() : Item
+  +GetResourceName() : string
+}
+
+class FurnaceBuilding : GridObject, IMachineWorkStateProvider {
+  +currentRecipe : SmeltingRecipeData
+  +input/output capacities and counts : int
+  +timer : float
+  +resource references : ResourceData
+  +IsMachineWorking : bool
+  +GetPrimaryInputCount() : int
+  +GetSecondaryInputCount() : int
+  +GetCurrentOutputAmount() : int
+  +GetSmeltingTimer() : float
+  +GetCurrentRecipe() : SmeltingRecipeData
+  +SetRecipe(recipe : SmeltingRecipeData) : void
+  +TryTransferStoredItemsToPlayerInventory() : void
+  +GetAllAvailableRecipes() : List<SmeltingRecipeData>
+}
+
+class AssemblerBuilding : GridObject, IProductionBuilding, IMachineWorkStateProvider {
+  +currentRecipe : AssemblyRecipeData
+  +input/output capacities : int
+  +primary/secondary/tertiary input counts : int
+  +timer : float
+  +outputDirection : Direction
+  +IsMachineWorking : bool
+  +GetCurrentRecipe() : AssemblyRecipeData
+  +GetInputCount(slotIndex : int) : int
+  +GetProgressTimer() : float
+  +GetPrimaryInputCount() : int
+  +GetSecondaryInputCount() : int
+  +GetTertiaryInputCount() : int
+  +GetCurrentOutputAmount() : int
+  +GetAssemblyTimer() : float
+  +SetRecipe(recipe : AssemblyRecipeData) : void
+  +TryTransferStoredItemsToPlayerInventory() : void
+  +GetAllAvailableRecipes() : List<AssemblyRecipeData>
+  +CanAcceptItem(resource : ResourceData) : bool
+  +ReceiveItem(resource : ResourceData) : void
+  +RotateBuilding(direction : Direction) : void
+}
+
+enum AssemblerBuilding.Direction { Right, Down, Left, Up }
+
+class RefineryBuilding : GridObject, IProductionBuilding, IMachineWorkStateProvider {
+  +currentRecipe : RefineryRecipeData
+  +currentFluidAmount : float
+  +currentItemInput : int
+  +currentTertiaryItemInput : int
+  +currentOutputAmount : int
+  +inputCapacity : int
+  +fluidCapacity : float
+  +outputCapacity : int
+  +GetCurrentRecipe() : RefineryRecipeData
+  +GetInputCount(slotIndex : int) : int
+  +GetProgressTimer() : float
+  +GetCurrentOutputAmount() : int
+  +SetRecipe(recipe : RefineryRecipeData) : void
+  +TryTransferStoredItemsToPlayerInventory() : void
+  +RotateBuilding(direction : Direction) : void
+}
+
+enum RefineryBuilding.Direction { Right, Down, Left, Up }
+
+class RocketSiloBuilding : GridObject, IProductionBuilding, IMachineWorkStateProvider {
+  +inputA : SiloInput
+  +inputB : SiloInput
+  +inputC : SiloInput
+  +buildTime : float
+  +powerConsumption : float
+  +storageCapacity : int
+  +rocketCount : int
+  +launch state : bool
+  +IsMachineWorking : bool
+  +GetCurrentRecipe() : IBuildingRecipe
+  +GetInputCount(slotIndex : int) : int
+  +GetProgressTimer() : float
+  +GetCurrentOutputAmount() : int
+  +Launch() : void
+}
+
+class SiloInput {
+  +resource : ResourceData
+  +requiredAmount : int
+  +currentAmount : int
+}
+
+class PumpjackBuilding : GridObject {
+  +oilResourceData : ResourceData
+  +currentExtractedResource : ResourceData
+  +productionPerSecond : float
+  +GetCurrentOutput() : float
+  +NotifyAdjacentPipes() : void
+}
+
+class SteamTurbineBuilding : GridObject, IMachineWorkStateProvider {
+  +steamResource : ResourceData
+  +AttachedNetwork : PipeNetwork
+  +steamConsumptionRate : float
+  +powerOutput : float
+  +isRunning : bool
+  +IsMachineWorking : bool
+}
+
+class PipeBuilding : GridObject {
+  +CurrentNetwork : PipeNetwork
+  +UpdatePipeVisuals() : void
+  +HardReset() : void
+  +RefreshNetwork() : void
+}
+
+class PipeNetwork {
+  +Pipes : HashSet<PipeBuilding>
+  +ConnectedPumps : HashSet<PumpjackBuilding>
+  +ConnectedTurbines : HashSet<SteamTurbineBuilding>
+  +ConnectedRefineries : HashSet<RefineryBuilding>
+  +storedFluid : float
+  +FluidType : ResourceData
+  +MaxCapacity : float
+  +TickProduction() : void
+  +RequestFluid(amount : float) : bool
+  +AddPipe(pipe : PipeBuilding) : void
+  +AddFluid(amount : float) : float
+  +Merge(other : PipeNetwork) : void
+}
+
+class StorageContainer : GridObject {
+  +hasItemLimit : bool
+  +itemLimit : int
+  +trackedResourceName : string
+  +storedItems : collection of Item
+}
+
+5. Resources, recipes and technology data
+------------------------------------------
+
+class ResourceData : ScriptableObject {
+  +resourceName : string
+  +icon : Sprite
+  +itemPrefab : Item
+  +canBeStoredInInventory : bool
+  +requiredTechId : string
+  +isFluid : bool
+}
+
+class SmeltingRecipeData : ScriptableObject, IBuildingRecipe {
+  +primaryInput : ResourceData
+  +secondaryInput : ResourceData
+  +outputItem : ResourceData
+  +amounts : int
+  +smeltingTime : float
+  +powerRequirement : float
+}
+
+class AssemblyRecipeData : ScriptableObject, IBuildingRecipe {
+  +primaryInput : ResourceData
+  +secondaryInput : ResourceData
+  +tertiaryInput : ResourceData
+  +outputItem : ResourceData
+  +amounts : int
+  +assemblyTime : float
+  +powerRequirement : float
+}
+
+class RefineryRecipeData : ScriptableObject, IBuildingRecipe {
+  +inputItem : ResourceData
+  +fluidResource : ResourceData
+  +tertiaryInput : ResourceData
+  +outputResource : ResourceData
+  +amounts : int
+  +processTime : float
+  +powerRequirement : float
+}
+
+class TechnologyNode {
+  +id : string
+  +name : string
+  +description : string
+  +iconName : string
+  +cost : List<TechResourceCost>
+  +requiredIds : List<string>
+  +unlockPreviewIcons : List<string>
+  -depth : int
+  -xPos : float
+}
+
+class TechnologyTreeData {
+  +technologies : List<TechnologyNode>
+}
+
+class TechResourceCost <<struct>> {
+  +resource : string
+  +amount : int
+}
+
+class StartingItem <<struct>> {
+  +resource : ResourceData
+  +amount : int
+}
+
+6. Managers and gameplay systems
+---------------------------------
+
+class PlayerInventory : MonoBehaviour {
+  +itemAmounts : Dictionary<ResourceData, int>
+  +startingInventory : List<StartingItem>
+  +GetAllGameResources() : collection
+  +AddItem(resource : ResourceData, amount : int) : void
+  +RemoveItem(resource : ResourceData, amount : int) : bool
+  +GetItemCount(resource : ResourceData) : int
+  +GetAllItems() : collection
+  +GetSaveData() : PlayerInventoryData
+  +LoadFromSave(data : PlayerInventoryData) : void
+}
+
+class HandCraftingManager : MonoBehaviour {
+  +staticCraftQueue : List<IBuildingRecipe>
+  +AddToQueue(recipe : IBuildingRecipe, amount : int) : void
+  +GetQueueCount() : int
+  +GetProgress() : float
+  +UpdateCraftingBackground(deltaTime : float) : void
+  +GetQueueSnapshotForSave() : HandCraftingQueueSaveData
+  +RestoreQueueSnapshot(data : HandCraftingQueueSaveData) : void
+}
+
+class SaveManager : MonoBehaviour {
+  +Instance : SaveManager
+  +GameLoadCompleted : event
+  +saveToLoad : string
+  +GetAllSaveFiles() : collection
+  +SetSaveToLoad(saveName : string) : void
+  +GetFullSavePath(saveName : string) : string
+  +SaveGame() : void
+  +SaveGameWithName(saveName : string) : void
+  +LoadGame(saveName : string) : bool
+  +StartNewGameFromMenu() : void
+  +StartLoadGameFromMenu(saveName : string) : void
+}
+
+class WorldGenerator : MonoBehaviour {
+  +generatedTileChunks : HashSet<ChunkCoords>
+  +generatedResourceChunks : HashSet<ChunkCoords>
+  +InitializeWorld() : void
+  +TryGenerateChunk(coords : ChunkCoords) : void
+  +LoadSeed(x : float, y : float) : void
+  +GetGeneratedResourceChunksData() : List<ChunkSaveData>
+  +LoadGeneratedResourceChunksData(data : List<ChunkSaveData>) : void
+  +RebuildGeneratedResourceChunksFromSceneDeposits(...) : void
+}
+
+class ResourceGenerator : MonoBehaviour {
+  +InitializeGenerator() : void
+  +legacy/random deposit generation : ResourceDeposit
+}
+
+class PowerManager : MonoBehaviour {
+  +GlobalProduction : float
+  +GlobalConsumption : float
+  +RegisterProduction(amount : float) : void
+  +RegisterConsumption(amount : float) : void
+  +HasEnoughPower() : bool
+}
+
+class TechTreeManager : MonoBehaviour {
+  +jsonFile : TextAsset
+  +allNodes : List<TechnologyNode>
+  +researchedIds : HashSet<string>
+  +spawnedNodes : Dictionary<string, GameObject>
+  +EnsureInstanceFromPanel(panel : GameObject) : void
+  +EnsureTreeInitialized() : void
+  +IsResearched(id : string) : bool
+  +CanResearch(node : TechnologyNode) : bool
+  +ResearchTechnology(node : TechnologyNode) : void
+  +RefreshAllNodes() : void
+  +GetResearchedIds() : collection
+  +GetResearchedIdsSnapshot() : collection
+  +RestoreResearchedIdsSnapshot(snapshot : collection) : void
+  +LoadFromSave(...) : void
+  +GetConveyorSpeedMultiplier() : float
+  +GetProductionSpeedMultiplier() : float
+  +GetProductivityChance() : float
+}
+
+class UnlockManager : MonoBehaviour {
+  +RefreshUnlocks() : void
+}
+
+class AudioManager : MonoBehaviour {
+  +PlayUIClick() : void
+  +PlayPlaceBuildingSfx() : void
+  +PlayRotateBuildingSfx() : void
+  +PlayDestroyBuildingSfx() : void
+  +SetMasterVolume(value : float) : void
+  +SetUiSfxCategoryVolume(value : float) : void
+  +SetBuildSfxCategoryVolume(value : float) : void
+  +SetMachineCategoryVolume(value : float) : void
+  +SetMusicCategoryVolume(value : float) : void
+  +ApplyAudioSettings() : void
+  +RefreshMusic() : void
+}
+
+class MachineAudioController : MonoBehaviour {
+  +machineLoopClip : AudioClip
+  +workStateProvider : IMachineWorkStateProvider
+  +SetGlobalVolumeMultiplier(value : float) : void
+  +GetGlobalVolumeMultiplier() : float
+}
+
+class CameraController : MonoBehaviour {
+  +worldGenerator : WorldGenerator
+  +GoToHome() : void
+  +ForceRefreshChunks() : void
+}
+
+class TutorialManager : MonoBehaviour {
+  +StartTutorial() : void
+  +SkipTutorial() : void
+  +IsTutorialActive() : bool
+  +GetCurrentStepIndex() : int
+}
+
+class TutorialStep {
+  +title : string
+  +description : string
+  +onStepStart : Action
+  +onCheckComplete : Func<bool>
+  +isCompleted : bool
+}
+
+class TutorialItemTracker <<static>> {
+  +global milestone booleans
+  +reset and event methods
+}
+
+7. UI and audio components
+--------------------------
+
+class UIManager : MonoBehaviour {
+  +ApplyGlobalFontOverride() : void
+  +ToggleTechnologyTree() : void
+  +OpenPauseMenu() : void
+  +ClosePauseMenu() : void
+  +OpenInventory() : void
+  +CloseInventory() : void
+  +IsAnyPanelOpen() : bool
+  +CloseAllUI() : void
+  +CloseStorageLimitUI() : void
+  +OpenRecipeSelection(building : GridObject, recipes : List<IBuildingRecipe>) : void
+  +OpenFurnaceStatus(furnace : FurnaceBuilding) : void
+  +OpenStatusWindow(building : IProductionBuilding) : void
+  +OpenStorageLimitUI(container : StorageContainer) : void
+  +GetRecipesForBuilding(building : GridObject) : List<IBuildingRecipe>
+  +ConfirmNewLimit() : void
+  +UpdateCostDisplay(...) : void
+  +UpdateMachineSelection(index : int) : void
+}
+
+class RecipeSelectionUI : MonoBehaviour {
+  +currentBuilding : GridObject
+  +ShowRecipes(building : GridObject, recipes : List<IBuildingRecipe>) : void
+}
+
+class RecipeTooltipUI : MonoBehaviour {
+  +ShowSmeltingRecipe(recipe : SmeltingRecipeData) : void
+  +ShowAssemblyRecipe(recipe : AssemblyRecipeData) : void
+  +ShowRefiningRecipe(recipe : RefineryRecipeData) : void
+  +Hide() : void
+}
+
+class RecipeButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler {
+  +Initialize(recipe : IBuildingRecipe, tooltip : RecipeTooltipUI) : void
+  +OnPointerEnter(eventData : PointerEventData) : void
+  +OnPointerExit(eventData : PointerEventData) : void
+}
+
+class FurnaceStatusUI : MonoBehaviour {
+  +currentFurnace : FurnaceBuilding
+  +ShowStatus(furnace : FurnaceBuilding) : void
+}
+
+class ProductionStatusUI : MonoBehaviour {
+  +currentBuilding : IProductionBuilding
+  +ShowStatus(building : IProductionBuilding) : void
+}
+
+class InventoryUI : MonoBehaviour {
+  +SetupInventory() : void
+  +UpdateInventoryCounts() : void
+}
+
+class CraftingDetailsPanel : MonoBehaviour {
+  +DisplayItem(resource : ResourceData) : void
+  +OnCraftClicked(amount : int) : void
+  +ClearDetails() : void
+  +RefreshCurrentUI() : void
+}
+
+class PipeNetworkUI : MonoBehaviour {
+  +OpenWindow(network : PipeNetwork) : void
+  +CloseWindow() : void
+}
+
+class PowerUI : MonoBehaviour {
+  +powerText : TMP_Text
+}
+
+class TechNodeUI : MonoBehaviour {
+  +currentNode : TechnologyNode
+  +Setup(node : TechnologyNode) : void
+  +RefreshColor() : void
+  +OnNodeClicked() : void
+}
+
+class TechDetailsUI : MonoBehaviour {
+  +activeNode : TechnologyNode
+  +Open(node : TechnologyNode) : void
+  +OnResearchClick() : void
+  +Close() : void
+}
+
+class AudioSettingsUI : MonoBehaviour {
+  +RefreshFromAudioManager() : void
+  +OpenSettingsPanel() : void
+  +CloseSettingsPanel() : void
+  +ToggleSettingsPanel() : void
+}
+
+class ButtonAudioOverride : MonoBehaviour {
+  +clickClip : AudioClip
+  +volume : float
+}
+
+class MainMenuManager : MonoBehaviour {
+  +NewGame() : void
+  +OpenLoadWindow() : void
+  +CloseLoadWindow() : void
+  +QuitGame() : void
+}
+
+class PauseMenuUI : MonoBehaviour {
+  +HandleEscapeInPauseMenu() : bool
+  +save/settings/pause panel operations
+}
+
+class TutorialPanel : MonoBehaviour {
+  +DisplayStep(title : string, description : string) : void
+  +ShowPanel() : void
+  +HidePanel() : void
+  +SetOverlayVisible(value : bool) : void
+}
+
+class TutorialUIHighlight : MonoBehaviour {
+  +HighlightButton(name : string) : void
+  +HighlightFirstExisting(names : string[]) : void
+  +ClearHighlight() : void
+}
+
+class WinScreenUI : MonoBehaviour {
+  +IsVisible : bool
+  +ScheduleShowAfterRocketLaunch() : void
+  +ScheduleShow(delay : float) : void
+  +OnContinueClicked() : void
+}
+
+8. Nested and implementation detail types
+------------------------------------------
+
+class AssemblerBuilding.BuildingSaveData <<nested DTO>>
+class ConveyorBelt.BuildingSaveData <<nested DTO>>
+class FurnaceBuilding.BuildingSaveData <<nested DTO>>
+class MinerBuilding.BuildingSaveData <<nested DTO>>
+class OverheadConveyor.BuildingSaveData <<nested DTO>>
+class RefineryBuilding.BuildingSaveData <<nested DTO>>
+class Item.ItemSaveData <<nested DTO>>
+class MinerExtender.ExtenderSaveData <<nested DTO>>
+class PipeBuilding.PipeSaveData <<private nested DTO>>
+class SaveManager.LegacyTechSaveProbe <<private nested DTO>>
+class PlacementManager.AreaClipboardEntry <<private nested>>
+class PlacementManager.PlannedPlacementInfo <<private struct>>
+class PlacementManager.PlacedObjectSnapshot <<private nested>>
+class PlacementManager.RemovedObjectSnapshot <<private nested>>
+class PlacementManager.UndoAction <<private nested>>
+class ConveyorBelt.ConveyorStepResult <<private enum>>
+class PlacementManager.AreaToolMode <<private enum>>
+class TransportTickManager.TransportQualityTier <<private enum>>
+
+9. Selected nested-type relationships
+--------------------------------------
+
+AssemblerBuilding *-- AssemblerBuilding.BuildingSaveData
+ConveyorBelt *-- ConveyorBelt.BuildingSaveData
+FurnaceBuilding *-- FurnaceBuilding.BuildingSaveData
+MinerBuilding *-- MinerBuilding.BuildingSaveData
+OverheadConveyor *-- OverheadConveyor.BuildingSaveData
+RefineryBuilding *-- RefineryBuilding.BuildingSaveData
+Item *-- Item.ItemSaveData
+MinerExtender *-- MinerExtender.ExtenderSaveData
+PipeBuilding *-- PipeBuilding.PipeSaveData
+PlacementManager *-- PlacementManager.AreaClipboardEntry
+PlacementManager *-- PlacementManager.PlannedPlacementInfo
+PlacementManager *-- PlacementManager.PlacedObjectSnapshot
+PlacementManager *-- PlacementManager.RemovedObjectSnapshot
+PlacementManager *-- PlacementManager.UndoAction
+
+SYSTEM OVERVIEW
+===============
+
+1. GridManager is the central spatial registry. GridObject subclasses register
+   themselves there; Items and ResourceDeposits also occupy grid positions.
+2. TransportTickManager schedules ConveyorBelt, OverheadConveyor and Item
+   transport updates.
+3. ResourceData assets describe items and fluids. Recipe ScriptableObjects
+   reference ResourceData and implement IBuildingRecipe.
+4. Production buildings consume items/fluids, expose status through
+   IProductionBuilding or IMachineWorkStateProvider, and use PowerManager.
+5. PipeBuilding instances form PipeNetwork objects. Pumpjacks add fluid,
+   refineries request/produce fluid, and SteamTurbineBuilding consumes it.
+6. TechTreeManager controls research and is queried by placement, conveyors,
+   recipes and production speed calculations. UnlockManager updates available
+   building UI.
+7. SaveManager serializes GameSaveData, entity component data, inventory,
+   crafting queue, technology state and generated world chunks.
+8. UIManager coordinates production, inventory, recipe, technology, pause,
+   storage and tutorial panels. AudioManager centralizes sound settings.
+9. TutorialManager observes gameplay milestones via TutorialItemTracker and
+   references placement, technology, power and production systems.
+
+Notes
+-----
+- MonoBehaviour, ScriptableObject, Unity types (Vector2Int, Vector3, Transform,
+  GameObject, Sprite, AudioClip, TMP_Text, PointerEventData) and collection
+  types are external framework/library types.
+- Some private implementation fields and Unity inspector-only references are
+  summarized instead of reproducing every serialized Unity field.
+- The association arrows describe code-level references and usage, not runtime
+  multiplicity guarantees. For exact private members, inspect the source file.
